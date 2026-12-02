@@ -5,7 +5,7 @@ import os
 from tavily import TavilyClient
 from rich import print
 from bs4 import BeautifulSoup
-from readability import Document
+from readability import Document 
 import trafilatura
 import re 
 
@@ -26,10 +26,6 @@ def web_search(query : str) -> str:
     )
 
   return "\n-----\n".join(out)
-
-
-
-
 
 @tool
 
@@ -91,17 +87,12 @@ def scrape_url(url: str) -> str:
         ]):
             tag.decompose()
 
-
-
         text = soup.get_text(separator=" ", strip=True)
 
         if text and len(text.strip()) > 200:
             cleaned = re.sub(r'\s+', ' ', text)
             return cleaned[:5000]
-
-
-
-
+        
         soup = BeautifulSoup(clean_html,"html.parser")
         
                 # Step 3: Remove unwanted elements
@@ -126,7 +117,6 @@ def scrape_url(url: str) -> str:
             return cleaned[:5000]
 
         return "Could not extract meaningful content from the page."
-
 
     except requests.exceptions.Timeout:
         return "Error: Request timed out while scraping the URL."

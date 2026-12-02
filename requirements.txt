@@ -3,6 +3,7 @@ LangChain
 LangChain-Core
 LangChain-community
 LangChain-openai
+LangChain-ollama
 streamlit
 
 #tavily search tool
